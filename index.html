@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Tường 20/11 - Tổ 5 | Lớp 12C9 - Trường THPT Bình Sơn</title>
+    <!-- Tải Tailwind CSS và Google Fonts hiện đại -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        crimson: '#9B1B30',
+                        gold: '#C59B27',
+                        ink: '#231F20',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Hiệu ứng chuyển cảnh chữ ở màn hình Intro - cố định tâm, không giật layout */
+        .intro-stage {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .intro-text {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: auto;
+            opacity: 0;
+            filter: blur(6px);
+            transform: scale(0.97);
+            transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out, filter 0.9s ease-in-out;
+            pointer-events: none;
+        }
+        .intro-text.show {
+            opacity: 1;
+            filter: blur(0px);
+            transform: scale(1);
+            animation: softPulseGlow 2.2s ease-in-out infinite;
+        }
+        .intro-text.hide {
+            opacity: 0;
+            filter: blur(6px);
+            transform: scale(1.02);
+        }
+        @keyframes softPulseGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(251, 191, 36, 0.25), 0 0 24px rgba(251, 191, 36, 0.12);
+                filter: brightness(1);
+            }
+            50% {
+                text-shadow: 0 0 18px rgba(253, 224, 71, 0.65), 0 0 36px rgba(245, 158, 11, 0.35);
+                filter: brightness(1.18);
+            }
+        }
+
+        /* Con trỏ hiệu ứng đánh chữ */
+        .typing-cursor::after {
+            content: '|';
+            display: inline-block;
+            margin-left: 2px;
+            color: #9B1B30;
+            font-weight: bold;
+            animation: blinkCursor 0.8s infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Hiệu ứng xuất hiện mượt mà khi cuộn trang */
+        .reveal-panel {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-panel.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hạt bụi phấn bay nhẹ nền trang */
+        .chalk-dust {
+            position: fixed;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(197,155,39,0.35) 0%, rgba(197,155,39,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatDust 14s infinite ease-in-out alternate;
+        }
+        @keyframes floatDust {
+            0% { transform: translateY(0px) translateX(0px); }
+            100% { transform: translateY(-35px) translateX(20px); }
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+    <!-- Nhạc nền: tự phát khi vào web (lặp lại liên tục) -->
+    <audio id="bg-music" src="backgroundmusic.mp3" loop preload="auto"></audio>
+
+    <!-- ==================== MÀN HÌNH MỞ ĐẦU (CINEMATIC INTRO) ==================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center px-6 text-center transition-opacity duration-1000">
+        <!-- 3 nhịp chữ nằm đồng tâm, sáng nhấp nháy nhẹ nhàng trên nền đen thuần -->
+        <div class="intro-stage max-w-4xl mx-auto">
+            <div id="intro-step-1" class="intro-text">
+                <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-amber-100 tracking-wide">
+                    Chào mừng Ngày Nhà giáo Việt Nam <span class="text-gold font-script text-3xl sm:text-5xl ml-1">20/11</span>
+                </h1>
+            </div>
+
+            <div id="intro-step-2" class="intro-text">
+                <p class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-amber-50 tracking-wide">
+                    Thực hiện bởi <span class="text-gold">Tổ 5</span> &bull; Lớp 12C9 &bull; THPT Bình Sơn
+                </p>
+            </div>
+
+            <div id="intro-step-3" class="intro-text">
+                <h2 class="font-script text-4xl sm:text-6xl md:text-7xl text-amber-200">
+                    Xin tri ân Thầy Cô...
+                </h2>
+            </div>
+        </div>
+
+        <!-- Thanh tiến trình nhỏ & nút bỏ qua -->
+        <div class="absolute bottom-10 flex flex-col items-center gap-4">
+            <div class="flex gap-2">
+                <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-500"></span>
+                <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-500"></span>
+                <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-500"></span>
+            </div>
+            <button id="skip-intro-btn" type="button" class="text-xs uppercase tracking-widest text-stone-400 hover:text-amber-200 border border-stone-700 hover:border-amber-200/50 px-4 py-2 rounded-full transition">
+                Vào trang báo tường &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- Hạt bụi phấn trang trí nền -->
+    <div class="chalk-dust w-64 h-64 top-20 left-10"></div>
+    <div class="chalk-dust w-96 h-96 bottom-32 right-10" style="animation-delay: -5s;"></div>
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG HIỆN ĐẠI ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-amber-900/10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-crimson text-amber-100 flex items-center justify-center font-serif font-bold text-lg shadow-md">
+                    20/11
+                </div>
+                <div>
+                    <p class="font-serif font-bold text-crimson text-base sm:text-lg leading-none">Người Lái Đò Thầm Lặng</p>
+                    <p class="text-xs text-stone-500 mt-1">Trường THPT Bình Sơn &bull; Lớp 12C9 &bull; Tổ 5</p>
+                </div>
+            </div>
+
+            <nav class="flex flex-wrap items-center gap-2 sm:gap-5 text-xs sm:text-sm font-medium text-stone-700">
+                <a href="#loi-ngo" class="hover:text-crimson transition px-2 py-1 rounded-lg hover:bg-amber-900/5">Lời ngỏ</a>
+                <a href="#tho-van" class="hover:text-crimson transition px-2 py-1 rounded-lg hover:bg-amber-900/5">Thơ &amp; Tản văn</a>
+                <a href="#ky-niem" class="hover:text-crimson transition px-2 py-1 rounded-lg hover:bg-amber-900/5">Bảng vàng</a>
+                <a href="#da-phuong-tien" class="hover:text-crimson transition px-2 py-1 rounded-lg hover:bg-amber-900/5">Giai điệu</a>
+                <a href="#tao-thiep-section" class="bg-crimson text-white px-3.5 py-1.5 rounded-full hover:bg-red-900 transition shadow-sm">
+                    Tạo thiệp chúc
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== BANNER CHÍNH ==================== -->
+    <section class="relative z-10 pt-10 pb-8 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto bg-gradient-to-br from-crimson via-[#831527] to-[#590D1A] text-amber-50 rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden border border-gold/30">
+            <!-- Vòng tròn trang trí -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full border border-amber-200/15"></div>
+            <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-gold/10 blur-2xl"></div>
+
+            <div class="relative z-10 text-center max-w-3xl mx-auto">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-amber-200/30 text-amber-200 text-xs sm:text-sm tracking-widest uppercase mb-5">
+                    Trường THPT Bình Sơn &bull; Lớp 12C9 &bull; Tổ 5
+                </span>
+                <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold leading-tight text-white">
+                    Báo Tường Tri Ân<br>
+                    <span class="text-amber-300 font-script text-4xl sm:text-6xl md:text-7xl font-normal block mt-2">
+                        Người Lái Đò Thầm Lặng
+                    </span>
+                </h1>
+                <p class="mt-6 text-amber-100/90 text-sm sm:text-lg italic font-light leading-relaxed">
+                    "Có một nghề bụi phấn bám đầy tay &ndash; Người ta bảo đó là nghề trong sạch nhất.<br class="hidden sm:inline">
+                    Có một nghề không trồng cây vào đất &ndash; Mà mang lại cho đời đầy trái ngọt hoa tươi."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NỘI DUNG TỪNG PANEL MƯỢT MÀ ==================== -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 space-y-12 pb-20">
+
+        <!-- PANEL 1: LỜI NGỎ (HIỆU ỨNG ĐÁNH CHỮ) -->
+        <section id="loi-ngo" class="reveal-panel bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-10 shadow-lg border border-amber-900/10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-900/10 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Chuyên mục 01</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mt-1">Lời Ngỏ Tri Ân</h2>
+                </div>
+                <button id="replay-typing-btn" type="button" class="self-start sm:self-auto text-xs text-stone-500 hover:text-crimson underline underline-offset-4 transition">
+                    &#8635; Chạy lại hiệu ứng chữ
+                </button>
+            </div>
+
+            <!-- Khung văn bản chạy hiệu ứng đánh chữ -->
+            <div class="bg-amber-50/70 rounded-2xl p-6 sm:p-8 border border-amber-200/70 min-h-[210px]">
+                <p id="typewriter-text" class="text-stone-800 text-base sm:text-lg leading-relaxed whitespace-pre-line typing-cursor"></p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm text-stone-600">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                    <span>Trường THPT Bình Sơn</span>
+                </div>
+                <span class="font-script text-2xl text-crimson">Kính bút tri ân!</span>
+            </div>
+        </section>
+
+        <!-- PANEL 2: GÓC THƠ & TẢN VĂN (BỤI PHẤN THỜI GIAN) -->
+        <section id="tho-van" class="reveal-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Cột Thơ: Bụi Phấn Thời Gian -->
+            <div class="lg:col-span-6 bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-9 shadow-lg border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Chuyên mục 02 &bull; Thơ ca</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mt-1 mb-5">Bụi Phấn Thời Gian</h2>
+
+                    <div class="bg-gradient-to-b from-amber-50 to-orange-50/40 rounded-2xl p-6 border border-amber-200/60">
+                        <pre class="font-serif italic text-stone-800 text-base sm:text-lg leading-loose whitespace-pre-wrap">Thầy vẫn đứng bên bục giảng năm xưa
+Tóc điểm bạc theo từng mùa phượng nở
+Viên phấn trắng viết bao điều trăn trở
+Đưa chúng em qua bến đỗ tương lai.
+
+Dẫu mai này bước trên vạn dặm dài
+Lời thầy dạy mãi khắc ghi trong dạ
+Công ơn ấy tựa biển trời bao la
+Nghĩa thầy trò chẳng phai nhòa thời gian.</pre>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-500">
+                    <span>Sáng tác: <strong>Chung</strong></span>
+                    <span class="px-3 py-1 rounded-full bg-crimson/10 text-crimson font-medium">Lớp 12C9</span>
+                </div>
+            </div>
+
+            <!-- Cột Tản văn: Ký ức năm cuối cấp -->
+            <div class="lg:col-span-6 bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-9 shadow-lg border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Chuyên mục 03 &bull; Tản văn</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mt-1 mb-5">Thu Cuối</h2>
+
+                    <div class="space-y-4 text-stone-700 text-base leading-relaxed">
+                        <p>
+                          Những ngày tháng Mười Một ở <strong>THPT Bình Sơn</strong> luôn có một cái lạnh rất riêng. Mỗi sáng điều bước qua cổng trường, cảnh quan quen thuộc, hàng ghế dài trước cửa lớp. Em chợt nhận ra đó là lần cuối cùng đón mùa thu tại ngôi trường quen thuộc này
+                        </p>
+                        <p>
+                          Sẽ nhớ lắm những lần kiểm tra 15 phút khó đau đớn, những công thức lí và bài tập giải kín cả mặt bảng, hay những buổi anh em chụm đầu bên màn hình máy tính gõ từng dòng thẻ HTML đầu tiên (thật ra là chơi game =)). Nhưng chính những lời nói chói tai, những lời càm ràm lại luôn chiếm vị trí đặc biệt trong lòng em.
+                        </p>
+                        <p class="bg-amber-50/80 border-l-4 border-gold p-4 rounded-r-xl italic text-stone-800">
+                            "Cảm ơn thầy cô vì đã nhiệt tình chỉ dạy tụi em kiến thức để chuẩn bị cho kỳ thi, mà còn bao dung cho cả những lần ham chơi, vụng dại của tuổi trò"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm text-stone-500">
+                    <span>Ghi chép: <strong>Tập thể Tổ 5</strong></span>
+                    <span>THPT Bình Sơn</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 3: BẢNG VÀNG THI ĐUA & THÀNH VIÊN TỔ 5 -->
+        <section id="ky-niem" class="reveal-panel bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-10 shadow-lg border border-amber-900/10">
+            <div class="mb-6">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold">Chuyên mục 04 &bull; Hoa điểm mười</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mt-1">Bảng Vàng Thi Đua Chào Mừng 20/11</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">Những bông hoa điểm tốt của tập thể <strong>Tổ 5 &ndash; Lớp 12C9</strong> kính dâng lên quý thầy cô Trường THPT Bình Sơn.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-amber-900/15">
+                <table class="w-full text-left border-collapse text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-crimson text-amber-50">
+                            <th class="py-3.5 px-4 font-semibold">Đơn vị</th>
+                            <th class="py-3.5 px-4 font-semibold">Nội dung phong trào</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">Số giờ học tốt</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">Hoa điểm 10</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">Đánh giá</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-amber-900/10 bg-white">
+                        <tr class="hover:bg-amber-50/60 transition">
+                            <td rowspan="3" class="py-4 px-4 font-bold text-crimson bg-amber-50/40 align-middle border-r border-amber-900/10">
+                                Tổ 5<br>
+                                <span class="text-xs font-normal text-stone-500">Lớp 12C9</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-medium text-stone-800">Tuần lễ học tốt &amp; Vượt khó</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">24 giờ</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">18 điểm 10</td>
+                            <td class="py-3.5 px-4 text-center"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Xuất sắc</span></td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/60 transition">
+                            <td class="py-3.5 px-4 font-medium text-stone-800">Thiết kế Báo tường điện tử 20/11</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">20 giờ</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">15 điểm 10</td>
+                            <td class="py-3.5 px-4 text-center"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Sáng tạo</span></td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/60 transition">
+                            <td class="py-3.5 px-4 font-medium text-stone-800">Văn nghệ &amp; Tri ân thầy cô</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">18 giờ</td>
+                            <td class="py-3.5 px-4 text-center font-semibold">12 điểm 10</td>
+                            <td class="py-3.5 px-4 text-center"><span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Xuất sắc</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-amber-100/70 font-bold text-stone-900">
+                            <td colspan="2" class="py-3.5 px-4 text-right">Tổng thành tích Tổ 5 (Lớp 12C9):</td>
+                            <td class="py-3.5 px-4 text-center text-crimson">62 giờ tốt</td>
+                            <td class="py-3.5 px-4 text-center text-crimson">45 điểm 10</td>
+                            <td class="py-3.5 px-4 text-center text-crimson">Tiêu biểu</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- PANEL 4: GÓC ĐA PHƯƠNG TIỆN -->
+        <section id="da-phuong-tien" class="reveal-panel bg-white/90 backdrop-blur-sm rounded-3xl p-7 sm:p-10 shadow-lg border border-amber-900/10">
+            <div class="mb-6">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold">Chuyên mục 05 &bull; Âm thanh &amp; Hình ảnh</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mt-1">Giai Điệu &amp; Khoảnh Khắc Tri Ân</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Khối Hình ảnh & Audio -->
+                <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="rounded-xl overflow-hidden shadow-sm border border-amber-900/10">
+                            <img
+                                src="image.png"
+                                alt="Kỷ niệm 20/11 Trường THPT Bình Sơn Lớp 12C9 Tổ 5"
+                                class="w-full h-auto object-cover"
+                            >
+                        </div>
+                        <p class="text-xs text-stone-500 mt-3 italic text-center">
+                            Kỷ niệm chào mừng ngày Nhà giáo Việt Nam 20/11 &ndash; Tập thể Lớp 12C9, Trường THPT Bình Sơn.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Khối Video & Lời nhắn -->
+                <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200/80 flex flex-col justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-stone-800 mb-3">&#127916; Thước phim kỷ niệm mái trường Bình Sơn</p>
+                        <div class="rounded-xl overflow-hidden shadow-sm bg-stone-900">
+                            <video controls class="w-full h-auto">
+                                <source src="video.mp4" type="video/mp4">
+                                Trình duyệt của bạn không hỗ trợ phát video.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 bg-white p-4 rounded-xl border border-amber-200/80">
+                        <h3 class="font-serif font-bold text-crimson text-base">Lời nhắn từ Tổ 5:</h3>
+                        <p class="text-sm text-stone-600 mt-1 leading-relaxed">
+                            "Mai này mỗi đứa một phương trời, có thể tụi em sẽ quên đi vài công thức khó, nhưng những buổi chiều thầy cô nán lại giảng bài ở mái trường Bình Sơn thì chắc chắn chẳng bao giờ quên."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 5: KHU VỰC TẠO THIỆP LỜI CHÚC & SỔ LƯU BÚT -->
+        <section id="tao-thiep-section" class="reveal-panel bg-gradient-to-br from-amber-100/80 via-white to-rose-50/80 rounded-3xl p-8 sm:p-12 shadow-xl border border-gold/40 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-semibold uppercase tracking-widest mb-3">
+                Góc Gửi Gắm Yêu Thương
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson">Viết Một Tấm Thiệp Gửi Thầy Cô</h2>
+            <p class="text-stone-600 max-w-2xl mx-auto mt-3 text-sm sm:text-base leading-relaxed">
+                Có những điều ngại nói trực tiếp trên lớp, hãy viết vào một tấm thiệp nhỏ để lưu lại kỷ niệm mùa 20/11 cuối cùng dưới mái trường THPT Bình Sơn nhé!
+            </p>
+
+            <!-- Nút mở công cụ tạo thiệp nổi bật ở cuối trang -->
+            <div class="mt-7">
+                <button id="open-card-modal-btn" type="button" class="inline-flex items-center gap-3 bg-gradient-to-r from-crimson to-red-800 hover:from-red-900 hover:to-crimson text-white font-semibold text-base sm:text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-300">
+                    <span>&#10024; Tạo Thiệp Lời Chúc Ngay</span>
+                </button>
+            </div>
+
+            <!-- Danh sách thiệp đã tạo hiển thị trực tiếp -->
+            <div id="wishes-wall" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+                <!-- Thiệp mẫu 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-crimson">
+                    <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
+                        <span>Gửi tới: <strong class="text-crimson">Quý Thầy Cô Trường THPT Bình Sơn</strong></span>
+                        <span>20/11</span>
+                    </div>
+                    <p class="font-serif italic text-stone-800 text-base leading-relaxed">
+                        "Nhân ngày 20/11, tụi em ở Tổ 5 – 12C9 chúc thầy cô luôn mạnh khỏe, giữ mãi nụ cười hiền trên bục giảng và bớt phải phiền lòng vì những lần tụi em chưa ngoan ạ!"
+                    </p>
+                    <p class="mt-3 text-right text-sm font-semibold text-gold">&mdash; Tập thể Tổ 5, Lớp 12C9</p>
+                </div>
+
+                <!-- Thiệp mẫu 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-gold">
+                    <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
+                        <span>Gửi tới: <strong class="text-crimson">Thầy Cô Chủ Nhiệm &amp; Bộ Môn 12C9</strong></span>
+                        <span>20/11</span>
+                    </div>
+                    <p class="font-serif italic text-stone-800 text-base leading-relaxed">
+                        "Năm cuối cấp áp lực thật nhiều, nhưng chỉ cần nghe lời động viên của thầy cô là tụi em lại có thêm động lực. Chúc thầy cô một mùa Hiến chương thật ấm áp và trọn vẹn niềm vui!"
+                    </p>
+                    <p class="mt-3 text-right text-sm font-semibold text-crimson">&mdash; Học sinh Lớp 12C9</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CHÂN TRANG ==================== -->
+    <footer class="relative z-10 bg-ink text-stone-300 py-8 px-4 text-center border-t border-gold/30">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-serif text-lg text-amber-200 font-semibold">
+                BÁO TƯỜNG ĐIỆN TỬ CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11
+            </p>
+            <p class="text-sm text-stone-400">
+                Trường THPT Bình Sơn &bull; Lớp 12C9 &bull; Tổ 5
+            </p>
+            <div class="pt-3">
+                <a href="#loi-ngo" class="text-xs text-gold hover:underline">&uarr; Quay lại đầu trang</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CỬA SỔ TẠO THIỆP LỜI CHÚC (MODAL) ==================== -->
+    <div id="card-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-gold/40 relative my-8">
+            <!-- Nút đóng -->
+            <button id="close-card-modal-btn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-200/80 hover:bg-crimson hover:text-white flex items-center justify-center text-stone-700 font-bold transition">
+                &times;
+            </button>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crimson mb-1">Thiết Kế Thiệp Tri Ân 20/11</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mb-6">Nhập lời chúc và chọn phong cách thiệp để xem trước ngay bên cạnh</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Cột Form nhập liệu -->
+                <form id="greeting-card-form" class="lg:col-span-6 space-y-4">
+                    <div>
+                        <label for="card-recipient" class="block text-xs font-semibold uppercase text-stone-600 mb-1">Kính gửi Thầy / Cô</label>
+                        <input type="text" id="card-recipient" required maxlength="60" placeholder="Ví dụ: Cô giáo chủ nhiệm lớp 12C9" value="Quý Thầy Cô Trường THPT Bình Sơn" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:border-crimson text-sm">
+                    </div>
+
+                    <div>
+                        <label for="card-sender" class="block text-xs font-semibold uppercase text-stone-600 mb-1">Người gửi (Tên / Tổ / Lớp)</label>
+                        <input type="text" id="card-sender" required maxlength="50" placeholder="Ví dụ: Thành viên Tổ 5 - Lớp 12C9" value="Tổ 5 - Lớp 12C9" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:border-crimson text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-stone-600 mb-1.5">Chọn mẫu màu thiệp</label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" data-theme="crimson" class="theme-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-crimson text-white ring-2 ring-offset-2 ring-crimson">Đỏ Tri Ân</button>
+                            <button type="button" data-theme="gold" class="theme-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">Vàng Nắng Ấm</button>
+                            <button type="button" data-theme="emerald" class="theme-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-900 text-emerald-50">Xanh Bảng Phấn</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="card-message" class="block text-xs font-semibold uppercase text-stone-600 mb-1">Nội dung lời chúc</label>
+                        <textarea id="card-message" rows="4" required maxlength="300" placeholder="Viết lời chúc của bạn tại đây..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:border-crimson text-sm">Chúc thầy cô ngày 20/11 thật nhiều sức khỏe, niềm vui và luôn tự hào về những cô cậu học trò lớp 12C9 Trường THPT Bình Sơn tụi em!</textarea>
+                    </div>
+
+                    <div class="pt-2 flex gap-3">
+                        <button type="submit" class="flex-1 bg-crimson hover:bg-red-900 text-white font-semibold py-3 rounded-xl shadow-md transition text-sm">
+                            &#128140; Đăng Thiệp Lên Bảng Tri Ân
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Cột Xem trước thiệp trực tiếp (Live Preview) -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs font-semibold uppercase text-stone-500 mb-2">Xem trước tấm thiệp của bạn:</p>
+                    <div id="card-preview" class="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-crimson to-[#6B1020] text-amber-50 shadow-xl border border-gold/40 min-h-[290px] flex flex-col justify-between transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/20 pb-3 mb-4">
+                                <span class="text-xs uppercase tracking-widest opacity-80">Chúc Mừng 20/11</span>
+                                <span class="font-script text-xl text-amber-300">THPT Bình Sơn</span>
+                            </div>
+                            <p class="text-xs uppercase tracking-wider opacity-75">Kính gửi:</p>
+                            <h4 id="preview-recipient" class="font-serif text-xl font-bold mt-0.5">Quý Thầy Cô Trường THPT Bình Sơn</h4>
+                            <p id="preview-message" class="mt-4 font-serif italic text-sm sm:text-base leading-relaxed opacity-95">
+                                "Kính chúc thầy cô ngày 20/11 thật nhiều niềm vui, sức khỏe dồi dào và luôn tự hào về những thế hệ học trò Trường THPT Bình Sơn!"
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+                            <span class="opacity-75">Lớp 12C9 &bull; Tổ 5</span>
+                            <span id="preview-sender" class="font-semibold text-amber-200">&mdash; Tổ 5 - Lớp 12C9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT ĐIỀU KHIỂN HIỆU ỨNG ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* 0. NHẠC NỀN TỰ PHÁT KHI VÀO WEB */
+            const bgMusic = document.getElementById('bg-music');
+            bgMusic.volume = 0.6;
+            function startMusicOnInteraction() {
+                // Trình duyệt chặn tự phát âm thanh -> phát ngay khi người xem chạm / bấm / gõ phím lần đầu
+                const unlock = () => {
+                    bgMusic.play().then(() => {
+                        ['click', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => document.removeEventListener(ev, unlock));
+                    }).catch(() => {});
+                };
+                ['click', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => document.addEventListener(ev, unlock));
+            }
+            bgMusic.play().catch(startMusicOnInteraction);
+            /* 1. HIỆU ỨNG MÀN HÌNH MỞ ĐẦU (3 LẦN SÁNG NHẤP NHÁY ĐỒNG TÂM, KHÔNG GIẬT) */
+            const introOverlay = document.getElementById('intro-overlay');
+            const steps = [
+                document.getElementById('intro-step-1'),
+                document.getElementById('intro-step-2'),
+                document.getElementById('intro-step-3')
+            ];
+            const dots = [
+                document.getElementById('dot-1'),
+                document.getElementById('dot-2'),
+                document.getElementById('dot-3')
+            ];
+            const skipBtn = document.getElementById('skip-intro-btn');
+            let introFinished = false;
+            let introReady = false; // true khi đã tới dòng cuối
+            let introTimers = [];
+
+            function finishIntro() {
+                if (introFinished) return;
+                introFinished = true;
+                introTimers.forEach(t => clearTimeout(t));
+                bgMusic.play().catch(() => {}); // phát nhạc nền ngay khi người xem bấm vào web
+                introOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    introOverlay.classList.add('hidden');
+                    startTypewriter(); // Bắt đầu gõ chữ Lời ngỏ ngay khi vào trang
+                    checkRevealPanels();
+                }, 900);
+            }
+
+            function playIntroSequence() {
+                const stepDuration = 2800; // Thời gian mỗi nhịp chữ sáng mờ
+
+                steps.forEach((stepEl, idx) => {
+                    const showTime = idx * stepDuration + 250;
+                    const hideTime = (idx + 1) * stepDuration - 450;
+
+                    introTimers.push(setTimeout(() => {
+                        stepEl.classList.remove('hide');
+                        stepEl.classList.add('show');
+                        dots.forEach((d, dIdx) => {
+                            d.className = dIdx === idx
+                                ? 'w-6 h-2.5 rounded-full bg-amber-300 transition-all duration-500'
+                                : 'w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-500';
+                        });
+                    }, showTime));
+
+                    // Dòng cuối giữ nguyên trên màn hình, các dòng trước thì mờ dần
+                    if (idx < steps.length - 1) {
+                        introTimers.push(setTimeout(() => {
+                            stepEl.classList.remove('show');
+                            stepEl.classList.add('hide');
+                        }, hideTime));
+                    }
+                });
+
+                // Tới dòng cuối: chờ người xem bấm mới vào web
+                introTimers.push(setTimeout(() => {
+                    introReady = true;
+                    introOverlay.classList.add('cursor-pointer');
+                    skipBtn.innerHTML = 'Bấm để vào trang báo tường &rarr;';
+                    skipBtn.classList.add('animate-pulse', 'text-amber-200', 'border-amber-200/50');
+                }, (steps.length - 1) * stepDuration + 250 + 900));
+            }
+
+            skipBtn.addEventListener('click', finishIntro);
+            // Ở dòng cuối: bấm bất cứ đâu trên màn hình cũng vào được
+            introOverlay.addEventListener('click', () => { if (introReady) finishIntro(); });
+            playIntroSequence();
+
+            /* 2. HIỆU ỨNG ĐÁNH CHỮ (TYPEWRITER) CHO LỜI NGỎ */
+            const loiNgoText = `Thầy Cô kính mến,\n\nMùa thu tháng Mười Một đã qua trên sân trường THPT Bình Sơn. Giữa những buổi ôn thi cuối cấp bận rộn, cả Tổ 5 – Lớp 12C9 tụi em vẫn muốn dành một chút thời gian để ngồi lại với nhau, nghĩ về những người đã lặng lẽ đứng sau từng trang vở của chúng em suốt những năm qua.\n\nTờ báo tường nhỏ này không có gì lớn lao, chỉ là vài vần thơ vụng về, đôi dòng tâm sự thật lòng và những lời cảm ơn chân thành nhất mà tụi em muốn gửi đến Thầy Cô. Cảm ơn Thầy Cô vì đã luôn ở đó, kiên nhẫn dìu dắt và tin tưởng chúng em!`;
+
+            const typewriterEl = document.getElementById('typewriter-text');
+            const replayTypingBtn = document.getElementById('replay-typing-btn');
+            let typingInterval = null;
+
+            function startTypewriter() {
+                clearInterval(typingInterval);
+                typewriterEl.textContent = '';
+                typewriterEl.classList.add('typing-cursor');
+                let index = 0;
+
+                typingInterval = setInterval(() => {
+                    if (index < loiNgoText.length) {
+                        typewriterEl.textContent += loiNgoText.charAt(index);
+                        index++;
+                    } else {
+                        clearInterval(typingInterval);
+                        typewriterEl.classList.remove('typing-cursor');
+                    }
+                }, 26);
+            }
+
+            replayTypingBtn.addEventListener('click', startTypewriter);
+
+            /* 3. HIỆU ỨNG XUẤT HIỆN MƯỢT MÀ TỪNG PANEL KHI CUỘN (SCROLL REVEAL) */
+            const panels = document.querySelectorAll('.reveal-panel');
+
+            function checkRevealPanels() {
+                const triggerBottom = window.innerHeight * 0.88;
+                panels.forEach(panel => {
+                    const rect = panel.getBoundingClientRect();
+                    if (rect.top < triggerBottom) {
+                        panel.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', checkRevealPanels);
+            checkRevealPanels();
+
+            /* 4. TẠO THIỆP LỜI CHÚC TƯƠNG TÁC */
+            const cardModal = document.getElementById('card-modal');
+            const openModalBtn = document.getElementById('open-card-modal-btn');
+            const closeModalBtn = document.getElementById('close-card-modal-btn');
+            const cardForm = document.getElementById('greeting-card-form');
+            const wishesWall = document.getElementById('wishes-wall');
+
+            const recipientInput = document.getElementById('card-recipient');
+            const senderInput = document.getElementById('card-sender');
+            const messageInput = document.getElementById('card-message');
+
+            const previewCard = document.getElementById('card-preview');
+            const previewRecipient = document.getElementById('preview-recipient');
+            const previewSender = document.getElementById('preview-sender');
+            const previewMessage = document.getElementById('preview-message');
+            const themeButtons = document.querySelectorAll('.theme-btn');
+
+            let selectedTheme = 'crimson';
+
+            const themeConfigs = {
+                crimson: {
+                    previewClass: 'rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-crimson to-[#6B1020] text-amber-50 shadow-xl border border-gold/40 min-h-[290px] flex flex-col justify-between transition-all duration-300',
+                    wallBorder: 'border-crimson'
+                },
+                gold: {
+                    previewClass: 'rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100 text-stone-900 shadow-xl border border-amber-400 min-h-[290px] flex flex-col justify-between transition-all duration-300',
+                    wallBorder: 'border-gold'
+                },
+                emerald: {
+                    previewClass: 'rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-emerald-900 to-teal-950 text-emerald-50 shadow-xl border border-emerald-400/40 min-h-[290px] flex flex-col justify-between transition-all duration-300',
+                    wallBorder: 'border-emerald-700'
+                }
+            };
+
+            openModalBtn.addEventListener('click', () => {
+                cardModal.classList.remove('hidden');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                cardModal.classList.add('hidden');
+            });
+
+            cardModal.addEventListener('click', (e) => {
+                if (e.target === cardModal) {
+                    cardModal.classList.add('hidden');
+                }
+            });
+
+            // Cập nhật xem trước khi gõ
+            recipientInput.addEventListener('input', () => {
+                previewRecipient.textContent = recipientInput.value || 'Quý Thầy Cô Trường THPT Bình Sơn';
+            });
+            senderInput.addEventListener('input', () => {
+                previewSender.textContent = '— ' + (senderInput.value || 'Tổ 5 - Lớp 12C9');
+            });
+            messageInput.addEventListener('input', () => {
+                previewMessage.textContent = `"${messageInput.value || 'Kính chúc thầy cô ngày 20/11 thật nhiều niềm vui và hạnh phúc!'}"`;
+            });
+
+            // Đổi màu thiệp
+            themeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedTheme = btn.getAttribute('data-theme');
+                    previewCard.className = themeConfigs[selectedTheme].previewClass;
+
+                    themeButtons.forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-crimson'));
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-crimson');
+                });
+            });
+
+            // Đăng thiệp lên bảng tri ân
+            cardForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const recipient = recipientInput.value.trim();
+                const sender = senderInput.value.trim();
+                const message = messageInput.value.trim();
+                const borderClass = themeConfigs[selectedTheme].wallBorder;
+
+                const newCard = document.createElement('div');
+                newCard.className = `bg-white rounded-2xl p-6 shadow-md border-l-4 ${borderClass} transition-all duration-500`;
+                newCard.innerHTML = `
+                    <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
+                        <span>Gửi tới: <strong class="text-crimson"></strong></span>
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">Mới gửi</span>
+                    </div>
+                    <p class="font-serif italic text-stone-800 text-base leading-relaxed"></p>
+                    <p class="mt-3 text-right text-sm font-semibold text-gold"></p>
+                `;
+
+                newCard.querySelector('strong').textContent = recipient;
+                newCard.querySelectorAll('p')[0].textContent = `"${message}"`;
+                newCard.querySelectorAll('p')[1].textContent = `— ${sender}`;
+
+                wishesWall.prepend(newCard);
+                cardModal.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
